@@ -10,8 +10,32 @@ declare(strict_types=1);
 </head>
 <body>
     <main>
-        <h1>Formulario de contacto</h1>
-        <p>La base del proyecto está lista. El formulario se implementará en las siguientes etapas.</p>
+        <section class="contacto" aria-labelledby="contacto-titulo">
+            <h1 id="contacto-titulo" class="contacto__titulo">Formulario de contacto</h1>
+
+            <form class="contacto__formulario" method="post">
+                <div class="contacto__campo">
+                    <label class="contacto__etiqueta" for="contacto-nombre">Nombre</label>
+                    <input class="contacto__entrada" id="contacto-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="contacto-nombre-error">
+                    <span class="contacto__error" id="contacto-nombre-error"></span>
+                </div>
+
+                <div class="contacto__campo">
+                    <label class="contacto__etiqueta" for="contacto-email">Email</label>
+                    <input class="contacto__entrada" id="contacto-email" name="email" type="email" autocomplete="email" required aria-describedby="contacto-email-error">
+                    <span class="contacto__error" id="contacto-email-error"></span>
+                </div>
+
+                <div class="contacto__campo">
+                    <label class="contacto__etiqueta" for="contacto-mensaje">Mensaje</label>
+                    <textarea class="contacto__entrada" id="contacto-mensaje" name="mensaje" rows="5" required aria-describedby="contacto-mensaje-error"></textarea>
+                    <span class="contacto__error" id="contacto-mensaje-error"></span>
+                </div>
+
+                <button class="contacto__boton" type="submit">Enviar</button>
+                <p class="contacto__estado" role="status" aria-live="polite"></p>
+            </form>
+        </section>
     </main>
 </body>
 </html>
