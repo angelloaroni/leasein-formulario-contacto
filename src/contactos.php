@@ -17,7 +17,7 @@ function normalizarTexto(mixed $entrada, int $maximo): ?string
     return $valor;
 }
 
-function guardarContacto(array $contacto): void
+function conectarBaseContactos(): PDO
 {
     if (!extension_loaded('pdo_mysql')) {
         throw new RuntimeException('La extensión pdo_mysql no está disponible.');
@@ -33,7 +33,7 @@ function guardarContacto(array $contacto): void
         throw new RuntimeException('Configuración de la base de datos incompleta.');
     }
 
-    $pdo = new PDO(
+    return new PDO(
         "mysql:host={$host};port={$puerto};dbname={$base};charset=utf8mb4",
         $usuario,
         $clave,
@@ -42,8 +42,11 @@ function guardarContacto(array $contacto): void
             PDO::ATTR_EMULATE_PREPARES => false,
         ]
     );
+}
 
-    $consulta = $pdo->prepare(
+function guardarContacto(array $contacto): void
+{
+    $consulta = conectarBaseContactos()->prepare(
         'INSERT INTO contactos (nombre, email, mensaje) VALUES (:nombre, :email, :mensaje)'
     );
     $consulta->execute($contacto);

@@ -136,6 +136,33 @@ El script inicia un servidor PHP local temporal y verifica el método HTTP, el r
 
 Si aparece un error de conexión, revisa que el servicio de MySQL esté iniciado y que el puerto, usuario y contraseña coincidan. Si PHP informa que falta el controlador, verifica que `php -m` liste `pdo_mysql`. Si `SOURCE` no encuentra el archivo, inicia el cliente desde la raíz del repositorio.
 
+## Desplegar en Railway
+
+1. Crea un proyecto para el formulario y añade un servicio **MySQL**. Espera a que esté disponible.
+2. Añade un servicio desde el repositorio [leasein-formulario-contacto](https://github.com/angelloaroni/leasein-formulario-contacto) y selecciona `main`. Si Railway no muestra el repositorio, dale acceso a ese repositorio desde su integración con GitHub.
+3. En el servicio PHP, abre **Variables** y pega este bloque en **Raw Editor**. Si el servicio de base de datos tiene otro nombre, sustituye `MySQL` por su nombre en las referencias. Railway resuelve las credenciales desde el servicio de la base.
+
+```dotenv
+PORT=8080
+DB_HOST=${{MySQL.MYSQLHOST}}
+DB_PORT=${{MySQL.MYSQLPORT}}
+DB_DATABASE=${{MySQL.MYSQLDATABASE}}
+DB_USERNAME=${{MySQL.MYSQLUSER}}
+DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+```
+
+4. Aplica los cambios y despliega el servicio PHP. `railway.json` indica a Railway que use Railpack y ejecute `php scripts/aplicar-esquema.php` antes del arranque. El script usa las variables del servicio y puede ejecutarse más de una vez conservando los contactos existentes. Si usas una cuenta MySQL distinta de la que proporciona Railway, necesita permisos para crear la tabla y guardar registros.
+5. En el servicio PHP, abre **Settings → Networking → Public Networking → Generate Domain**. Si Railway pide un puerto de destino, usa `8080`. Conserva MySQL en la red privada del proyecto.
+
+Para validar el despliegue, abre el dominio HTTPS generado. Intenta enviar campos vacíos o un correo inválido. Corrige los campos, verifica que al escribir aparezca «No compartas datos sensibles» y envía un contacto con datos ficticios como `entrega@example.com`. Confirma que la página muestre «Gracias por contactarnos» y que exista una fila nueva con ese correo y su fecha en **MySQL → Database → contactos**. Revisa también la página en móvil.
+
+## Enlaces de entrega
+
+- Parte 1 · [Repositorio de gestión de equipos](https://github.com/angelloaroni/leasien-gestion-equipos) y [aplicación de gestión de equipos](https://leasien-gestion-equipos-production.up.railway.app/).
+- Parte 2 · [Repositorio del formulario](https://github.com/angelloaroni/leasein-formulario-contacto). La URL pública del formulario se añadirá aquí después de verificar su despliegue.
+
+Antes de entregar, comprueba que ambos enlaces de aplicación abran y que el evaluador pueda acceder a los repositorios privados. Revisa que `main` en GitHub incluya los commits de integración y que las credenciales estén configuradas en Railway.
+
 ## Estructura
 
 ```text
@@ -144,6 +171,7 @@ public/             Archivos accesibles desde el navegador y página inicial
   js/               Validación y estados del formulario
 src/                Normalización de datos y persistencia con PDO
 database/           Esquema de MySQL
+scripts/            Aplicación del esquema antes del despliegue
 tests/              Prueba de integración del backend
 docs/               Documentación adicional (pendiente)
 .env.example        Variables de conexión propuestas, sin secretos
