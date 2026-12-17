@@ -8,6 +8,7 @@ declare(strict_types=1);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Contacto | Leasein</title>
     <link rel="stylesheet" href="css/contacto.css">
+    <script src="js/contacto.js" defer></script>
 </head>
 <body class="pagina-contacto">
     <main class="pagina-contacto__contenido">

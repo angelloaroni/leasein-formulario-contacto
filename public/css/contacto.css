@@ -288,6 +288,11 @@ textarea.contacto__entrada {
     background: #fff2ec;
 }
 
+.contacto__entrada[aria-invalid="true"]:focus {
+    outline-color: var(--error);
+    box-shadow: 0 0 0 4px #a32b2420;
+}
+
 .contacto__error {
     display: block;
     color: var(--error);
