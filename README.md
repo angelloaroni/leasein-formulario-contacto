@@ -1,6 +1,6 @@
 # Formulario de contacto
 
-Proyecto de la parte 2 de la prueba técnica: un formulario de contacto que simulará un bloque personalizado de Elementor. Esta primera etapa prepara la estructura y una página inicial; el formulario, las validaciones y el almacenamiento se implementarán en etapas posteriores.
+Proyecto de la parte 2 de la prueba técnica: un formulario de contacto que simulará un bloque personalizado de Elementor. El formulario HTML ya cuenta con sus campos y etiquetas; los estilos, la validación con JavaScript y el almacenamiento se implementarán en etapas posteriores.
 
 ## Tecnologías previstas
 
@@ -22,7 +22,7 @@ Desde la raíz del repositorio:
 php -S 127.0.0.1:8000 -t public
 ```
 
-Abrir <http://127.0.0.1:8000/>. Se mostrará la página inicial del proyecto. Para detener el servidor, pulsar `Ctrl+C` en la terminal. El servidor integrado de PHP es para desarrollo local.
+Abrir <http://127.0.0.1:8000/>. Se mostrará el formulario. En esta etapa, enviarlo todavía no guarda los datos. Para detener el servidor, pulsar `Ctrl+C` en la terminal. El servidor integrado de PHP es para desarrollo local.
 
 ## Configuración de la base de datos
 
