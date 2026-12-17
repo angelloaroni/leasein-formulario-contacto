@@ -304,6 +304,33 @@ textarea.contacto__entrada {
     margin-top: 6px;
 }
 
+.contacto__ayuda {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin: 10px 0 0;
+    padding: 8px 12px;
+    border: 1px solid #efc5b4;
+    border-radius: 10px;
+    background: #fff0e9;
+    color: #713015;
+    box-shadow: 0 4px 10px #92330015;
+    font-size: 0.875rem;
+}
+
+.contacto__ayuda::before {
+    position: absolute;
+    top: -5px;
+    left: 16px;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    border-top: 1px solid #efc5b4;
+    border-left: 1px solid #efc5b4;
+    background: inherit;
+    content: "";
+}
+
 .contacto__boton {
     display: flex;
     width: 100%;
@@ -358,8 +385,23 @@ textarea.contacto__entrada {
     color: var(--tinta);
 }
 
+.contacto__estado[data-estado="error"] {
+    background: #fff2ec;
+    color: var(--error);
+}
+
+.contacto__estado[data-estado="exito"] {
+    background: #e9f2ec;
+    color: #24503b;
+}
+
+.contacto__boton:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
 @media (hover: hover) {
-    .contacto__boton:hover {
+    .contacto__boton:enabled:hover {
         background: #a93200;
         box-shadow: 0 13px 22px -8px #c63d0080;
     }
@@ -371,11 +413,11 @@ textarea.contacto__entrada {
         transition: transform 180ms ease, box-shadow 180ms ease;
     }
 
-    .contacto__boton:hover {
+    .contacto__boton:enabled:hover {
         transform: translateY(-2px);
     }
 
-    .contacto__boton:hover svg {
+    .contacto__boton:enabled:hover svg {
         transform: translate(2px, -2px);
     }
 }

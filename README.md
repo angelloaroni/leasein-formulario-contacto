@@ -1,6 +1,6 @@
 # Formulario de contacto
 
-Proyecto de la parte 2 de la prueba técnica: un formulario de contacto adaptable que simulará un bloque personalizado de Elementor. La validación con JavaScript y el almacenamiento se implementarán en etapas posteriores.
+Proyecto de la parte 2 de la prueba técnica: un formulario de contacto adaptable con validación en JavaScript puro, pensado como bloque para Elementor. El almacenamiento se implementará en una etapa posterior.
 
 ## Tecnologías previstas
 
@@ -24,6 +24,8 @@ php -S 127.0.0.1:8000 -t public
 
 Abrir <http://127.0.0.1:8000/>. Se mostrará el formulario. En esta etapa, enviarlo todavía no guarda los datos. Para detener el servidor, pulsar `Ctrl+C` en la terminal. El servidor integrado de PHP es para desarrollo local.
 
+El formulario envía `nombre`, `email` y `mensaje` como datos de formulario mediante `POST` a `contactos.php`. El backend de una etapa posterior responderá con un código HTTP 2xx y el JSON `{"guardado":true}` después de guardar el registro. Esa respuesta activa «Gracias por contactarnos». Hasta que exista el endpoint, un intento de envío válido mostrará el estado de error y conservará los campos.
+
 ## Configuración de la base de datos
 
 El archivo `.env.example` describe los nombres previstos para la conexión a MySQL y no contiene credenciales reales. En etapas posteriores se implementará la lectura de esa configuración y la creación de la tabla `contactos`; actualmente no existe conexión ni carga automática del archivo. No subir credenciales al repositorio: los archivos `.env` locales están excluidos por `.gitignore`.
@@ -33,7 +35,7 @@ El archivo `.env.example` describe los nombres previstos para la conexión a MyS
 ```text
 public/             Archivos accesibles desde el navegador y página inicial
   css/              Estilos del formulario
-  js/               JavaScript del formulario (pendiente)
+  js/               Validación y estados del formulario
 src/                Código PHP de la aplicación (pendiente)
 database/           Esquema de MySQL (pendiente)
 docs/               Documentación adicional (pendiente)
