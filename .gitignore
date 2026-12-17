@@ -1,0 +1,15 @@
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+
+# Dependencias y archivos generados
+vendor/
+node_modules/
+*.log
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
