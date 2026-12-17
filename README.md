@@ -12,9 +12,10 @@ La aplicación presenta el bloque de contacto como una página independiente. El
 
 ## Requisitos
 
+- Git para clonar el repositorio.
 - PHP 8.2 o superior con la interfaz de línea de comandos.
 - Un navegador web.
-- MySQL 8 y su cliente `mysql`.
+- MySQL 8 y su cliente `mysql`, o el servicio MySQL de XAMPP (MariaDB).
 - La extensión PHP `pdo_mysql` activa. Puedes comprobar que se cargó con `php -m`.
 
 ## Crear la base local
@@ -26,7 +27,15 @@ git clone https://github.com/angelloaroni/leasein-formulario-contacto.git
 cd leasein-formulario-contacto
 ```
 
-Desde la raíz del repositorio, abre el cliente con `mysql -u root -p` o con tu cuenta administradora. Ejecuta estas instrucciones en el cliente y reemplaza el texto de ejemplo por una contraseña local.
+Si usas XAMPP en Windows, abre **XAMPP Control Panel** y pulsa **Start** junto a **MySQL**. Desde PowerShell, en la raíz del repositorio, abre el cliente con este comando. Ajusta la ruta si instalaste XAMPP en otra carpeta.
+
+```powershell
+& 'C:\xampp\mysql\bin\mysql.exe' -u root -p
+```
+
+Si usas MySQL por separado, inicia su servicio y abre el cliente con `mysql -u root -p`. Si el servidor usa un puerto distinto de `3306`, añade `-P` seguido del número de puerto al comando del cliente.
+
+Introduce la contraseña de `root` o usa otra cuenta administradora. En el cliente de MySQL o MariaDB, ejecuta el siguiente bloque y reemplaza `TU_CONTRASENA_LOCAL` por la contraseña que quieres asignar a `usuario_local`.
 
 ```sql
 CREATE DATABASE IF NOT EXISTS contactos CHARACTER SET utf8mb4;
@@ -38,16 +47,18 @@ GRANT INSERT ON contactos.contactos TO 'usuario_local'@'127.0.0.1';
 
 El esquema puede aplicarse de nuevo a la misma base y conserva los registros existentes. MySQL asigna `fecha_envio` al insertar el contacto.
 
+Escribe `exit` para volver a PowerShell.
+
 ## Configurar y ejecutar en PowerShell
 
-Usa los nombres de variables de `.env.example`. PHP lee las variables del proceso. Configúralas en la terminal donde vas a arrancar el servidor o en tu entorno de despliegue. Evita guardar credenciales en Git.
+Ejecuta este bloque en la misma terminal donde vas a arrancar PHP. Cuando se abra el cuadro de credenciales, ingresa la contraseña que asignaste a `usuario_local`. La cuenta `root` se usa para preparar la base y la aplicación se conecta con `usuario_local`. Si tu servidor MySQL usa un puerto distinto de `3306`, ajusta `DB_PORT`.
 
 ```powershell
 $env:DB_HOST = '127.0.0.1'
 $env:DB_PORT = '3306'
 $env:DB_DATABASE = 'contactos'
 $env:DB_USERNAME = 'usuario_local'
-$credencial = Get-Credential -UserName $env:DB_USERNAME -Message 'Escribe tu contraseña de MySQL'
+$credencial = Get-Credential -UserName $env:DB_USERNAME -Message 'Escribe la contraseña de usuario_local'
 $env:DB_PASSWORD = $credencial.GetNetworkCredential().Password
 php -d display_errors=Off -d log_errors=On -S 127.0.0.1:8000 -t public
 ```
@@ -60,7 +71,23 @@ Si `php -m` no lista `pdo_mysql`, activa la extensión en `php.ini`. En Windows,
 php -d 'extension_dir=C:/Program Files/php/ext' -d extension=pdo_mysql -d display_errors=Off -d log_errors=On -S 127.0.0.1:8000 -t public
 ```
 
-## Probar el endpoint
+## Comprobar el primer envío
+
+1. Deja PHP en ejecución, abre <http://127.0.0.1:8000/> y envía el formulario con datos ficticios, por ejemplo `Contacto Prueba`, `prueba@example.com` y `Mi primer mensaje`.
+2. Comprueba que aparezca **«Gracias por contactarnos»**.
+3. En otra terminal, vuelve a abrir el cliente de MySQL con la cuenta administradora o una cuenta con permiso de lectura. Ejecuta esta consulta y comprueba que aparezcan el mensaje y su fecha de envío.
+
+```sql
+SELECT id, nombre, email, mensaje, fecha_envio
+FROM contactos.contactos
+WHERE email = 'prueba@example.com'
+ORDER BY id DESC
+LIMIT 1;
+```
+
+Si usas XAMPP y prefieres una vista gráfica, inicia también **Apache**, abre <http://localhost/phpmyadmin/> y selecciona la base **contactos**, la tabla **contactos** y la pestaña **Examinar**.
+
+## Probar el endpoint (opcional)
 
 Desde otra terminal, envía un contacto de prueba al endpoint.
 
@@ -68,18 +95,18 @@ Desde otra terminal, envía un contacto de prueba al endpoint.
 curl.exe -i --data-urlencode "nombre=Contacto Prueba" --data-urlencode "email=prueba@example.com" --data-urlencode "mensaje=Prueba de persistencia" http://127.0.0.1:8000/contactos.php
 ```
 
-La respuesta esperada es `201` con el JSON `{"guardado":true}`. En el cliente MySQL, con una cuenta de lectura, puedes comprobar la fila con `SELECT id, nombre, email, mensaje, fecha_envio FROM contactos.contactos ORDER BY id DESC LIMIT 1;`.
+La respuesta esperada es `201` con el JSON `{"guardado":true}`. Puedes comprobar la fila con la consulta de la sección anterior.
 
 El endpoint acepta datos de formulario. Valida el nombre (hasta 120 caracteres), el correo (hasta 254) y el mensaje (hasta 5000). Responde con `422` y los errores por campo si los datos son inválidos, `405` para métodos distintos de POST, `415` si el formato no es de formulario y `503` si la base de datos no permite completar la operación.
 
-## Comprobar el formulario
+## Otras comprobaciones del formulario
 
 1. Abre la aplicación y deja los campos vacíos. Al enviar, deben aparecer los errores. Escribe un correo inválido y comprueba que se señala. Corrige los datos para continuar.
 2. Al escribir en Mensaje debe aparecer «No compartas datos sensibles», sin tapar el campo. Comprueba la página tanto en escritorio como en una ventana estrecha y usa Tab para recorrer los controles.
 3. Envía datos de prueba y comprueba que se muestre «Gracias por contactarnos» y que exista la fila correspondiente en la base. El botón permanece deshabilitado mientras se procesa el envío.
 4. Para comprobar un fallo de conexión sin afectar una base en uso, inicia otra instancia de PHP con `DB_PORT` apuntando a un puerto local libre. En esa instancia, envía el formulario y comprueba que aparezca un error y se conserven los datos escritos. Restablece el puerto correcto antes de volver a usar el servidor.
 
-## Prueba automatizada del backend
+## Prueba automatizada del backend (opcional)
 
 La prueba requiere PHP con `pdo_mysql`, MySQL o MariaDB y una base separada llamada `contactos_test`. Usa un usuario de pruebas con permisos `SELECT`, `INSERT` y `DELETE` únicamente sobre esa base. El script inserta un registro con un identificador aleatorio y lo elimina al terminar. No uses datos personales.
 
