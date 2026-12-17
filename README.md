@@ -151,7 +151,15 @@ DB_USERNAME=${{MySQL.MYSQLUSER}}
 DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
 ```
 
-4. Aplica los cambios y despliega el servicio PHP. `railway.json` indica a Railway que use Railpack y ejecute `php scripts/aplicar-esquema.php` antes del arranque. El script usa las variables del servicio y puede ejecutarse más de una vez conservando los contactos existentes. Si usas una cuenta MySQL distinta de la que proporciona Railway, necesita permisos para crear la tabla y guardar registros.
+4. Configura el comando previo al despliegue desde **Settings → Deploy → Pre-deploy Command** del servicio PHP:
+
+   ```text
+   php scripts/aplicar-esquema.php
+   ```
+
+   El script usa las variables del servicio y puede ejecutarse más de una vez conservando los contactos existentes. Si usas una cuenta MySQL distinta de la que proporciona Railway, necesita permisos para crear la tabla y guardar registros. Railway está retirando el soporte de `railway.json` para servicios nuevos, así que configura el comando en el panel y comprueba en los logs que se ejecutó.
+
+   En el despliegue de esta entrega, la tabla se creó manualmente con el contenido de `database/contactos.sql` desde **MySQL → Database**. Si el despliegue inicia pero la tabla no existe, puedes aplicar ese mismo esquema allí.
 5. En el servicio PHP, abre **Settings → Networking → Public Networking → Generate Domain**. Si Railway pide un puerto de destino, usa `8080`. Conserva MySQL en la red privada del proyecto.
 
 Para validar el despliegue, abre el dominio HTTPS generado. Intenta enviar campos vacíos o un correo inválido. Corrige los campos, verifica que al escribir aparezca «No compartas datos sensibles» y envía un contacto con datos ficticios como `entrega@example.com`. Confirma que la página muestre «Gracias por contactarnos» y que exista una fila nueva con ese correo y su fecha en **MySQL → Database → contactos**. Revisa también la página en móvil.
@@ -159,7 +167,9 @@ Para validar el despliegue, abre el dominio HTTPS generado. Intenta enviar campo
 ## Enlaces de entrega
 
 - Parte 1 · [Repositorio de gestión de equipos](https://github.com/angelloaroni/leasien-gestion-equipos) y [aplicación de gestión de equipos](https://leasien-gestion-equipos-production.up.railway.app/).
-- Parte 2 · [Repositorio del formulario](https://github.com/angelloaroni/leasein-formulario-contacto). La URL pública del formulario se añadirá aquí después de verificar su despliegue.
+- Parte 2 · [Repositorio del formulario](https://github.com/angelloaroni/leasein-formulario-contacto) y [formulario desplegado](https://leasein-formulario-contacto-production.up.railway.app/).
+
+Se verificó el envío del formulario desplegado y la presencia de registros en la tabla MySQL de Railway. La aplicación de gestión de equipos también se comprobó en el navegador.
 
 Antes de entregar, comprueba que ambos enlaces de aplicación abran y que el evaluador pueda acceder a los repositorios privados. Revisa que `main` en GitHub incluya los commits de integración y que las credenciales estén configuradas en Railway.
 
