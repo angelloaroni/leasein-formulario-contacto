@@ -1,6 +1,6 @@
 # Formulario de contacto
 
-Proyecto de la parte 2 de la prueba técnica: un formulario de contacto que simulará un bloque personalizado de Elementor. El formulario HTML ya cuenta con sus campos y etiquetas; los estilos, la validación con JavaScript y el almacenamiento se implementarán en etapas posteriores.
+Proyecto de la parte 2 de la prueba técnica: un formulario de contacto adaptable que simulará un bloque personalizado de Elementor. La validación con JavaScript y el almacenamiento se implementarán en etapas posteriores.
 
 ## Tecnologías previstas
 
@@ -32,7 +32,7 @@ El archivo `.env.example` describe los nombres previstos para la conexión a MyS
 
 ```text
 public/             Archivos accesibles desde el navegador y página inicial
-  css/              Estilos del formulario (pendiente)
+  css/              Estilos del formulario
   js/               JavaScript del formulario (pendiente)
 src/                Código PHP de la aplicación (pendiente)
 database/           Esquema de MySQL (pendiente)
