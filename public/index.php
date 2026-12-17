@@ -8,6 +8,7 @@ declare(strict_types=1);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Contacto | Leasein</title>
     <link rel="stylesheet" href="css/contacto.css">
+    <script src="js/contacto.js" defer></script>
 </head>
 <body class="pagina-contacto">
     <main class="pagina-contacto__contenido">
@@ -38,7 +39,7 @@ declare(strict_types=1);
                 </div>
             </div>
 
-            <form class="contacto__formulario" method="post">
+            <form class="contacto__formulario" action="contactos.php" method="post">
                 <div class="contacto__encabezado-formulario">
                     <h2>Tu consulta</h2>
                     <p>Todos los campos son obligatorios.</p>
@@ -72,6 +73,9 @@ declare(strict_types=1);
                                   placeholder="Cuéntanos un poco más sobre tu consulta…" required aria-describedby="contacto-mensaje-error"></textarea>
                     </div>
                     <span class="contacto__error" id="contacto-mensaje-error"></span>
+                    <div role="status">
+                        <p class="contacto__ayuda" id="contacto-mensaje-ayuda" hidden>No compartas datos sensibles</p>
+                    </div>
                 </div>
 
                 <button class="contacto__boton" type="submit">
