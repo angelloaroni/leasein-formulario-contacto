@@ -7,11 +7,16 @@ declare(strict_types=1);
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Formulario de contacto</title>
+    <link rel="stylesheet" href="css/contacto.css">
 </head>
-<body>
-    <main>
+<body class="pagina-contacto">
+    <main class="pagina-contacto__contenido">
         <section class="contacto" aria-labelledby="contacto-titulo">
-            <h1 id="contacto-titulo" class="contacto__titulo">Formulario de contacto</h1>
+            <header class="contacto__cabecera">
+                <p class="contacto__categoria">Contacto</p>
+                <h1 id="contacto-titulo" class="contacto__titulo">Conversemos.</h1>
+                <p class="contacto__intro">Cuéntanos en qué podemos ayudarte.</p>
+            </header>
 
             <form class="contacto__formulario" method="post">
                 <div class="contacto__campo">
@@ -32,7 +37,7 @@ declare(strict_types=1);
                     <span class="contacto__error" id="contacto-mensaje-error"></span>
                 </div>
 
-                <button class="contacto__boton" type="submit">Enviar</button>
+                <button class="contacto__boton" type="submit">Enviar mensaje <span aria-hidden="true">↗</span></button>
                 <p class="contacto__estado" role="status" aria-live="polite"></p>
             </form>
         </section>
